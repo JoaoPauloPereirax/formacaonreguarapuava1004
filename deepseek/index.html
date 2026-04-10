@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Aprenda xadrez do zero ao avançado com nossa plataforma acessível. Recursos, estratégias e comunidade.">
+    <title>Xadrez Mestre - Aprenda e Evolua</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Botão de Acessibilidade Flutuante -->
+    <div class="accessibility-toolbar" role="toolbar" aria-label="Ferramentas de acessibilidade">
+        <button id="increase-font" aria-label="Aumentar fonte" title="Aumentar texto (Ctrl +)">A+</button>
+        <button id="decrease-font" aria-label="Diminuir fonte" title="Diminuir texto (Ctrl -)">A-</button>
+        <button id="high-contrast-toggle" aria-label="Ativar alto contraste" title="Modo alto contraste">🌓</button>
+    </div>
+
+    <header role="banner" aria-label="Cabeçalho principal">
+        <div class="container header-container">
+            <div class="logo" aria-label="Xadrez Mestre - Logo">
+                <span role="img" aria-label="Ícone de torre">♜</span>
+                <h1>Xadrez Mestre</h1>
+            </div>
+            <nav role="navigation" aria-label="Menu principal">
+                <ul>
+                    <li><a href="#home" aria-current="location">Início</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#galeria">Conteúdo</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero" aria-label="Seção principal de apresentação">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h2>Domine o tabuleiro,<br> <span class="highlight">desafie a mente</span></h2>
+                    <p>Do principiante ao estrategista. Aulas interativas, puzzles diários e comunidade para elevar seu jogo.</p>
+                    <button class="btn-primary" aria-label="Começar jornada gratuita">Começar Agora →</button>
+                </div>
+                <div class="hero-image" aria-hidden="true">
+                    <div class="chess-piece-animation">♔</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Benefícios (Carrossel) -->
+        <section id="beneficios" class="benefits" aria-labelledby="benefits-title">
+            <div class="container">
+                <h2 id="benefits-title" class="section-title">Por que aprender xadrez?</h2>
+                
+                <!-- Carrossel -->
+                <div class="carousel-container" role="region" aria-label="Carrossel de benefícios">
+                    <button class="carousel-btn prev" aria-label="Item anterior" id="prevBenefit">❮</button>
+                    <div class="carousel-track-container">
+                        <ul class="carousel-track" id="benefitsTrack"></ul>
+                    </div>
+                    <button class="carousel-btn next" aria-label="Próximo item" id="nextBenefit">❯</button>
+                </div>
+                <div class="carousel-indicators" id="benefitsIndicators"></div>
+            </div>
+        </section>
+
+        <!-- Seção de Galeria / Conteúdo (Renderização Dinâmica) -->
+        <section id="galeria" class="gallery" aria-labelledby="gallery-title">
+            <div class="container">
+                <h2 id="gallery-title" class="section-title">Explore o universo do xadrez</h2>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+        </section>
+
+        <!-- Seção FAQ (Sistema de Abas / Acordeão) -->
+        <section id="faq" class="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <h2 id="faq-title" class="section-title">Dúvidas frequentes</h2>
+                <div class="accordion" id="accordionFaq"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo" aria-label="Rodapé">
+        <div class="container">
+            <p>© 2025 Xadrez Mestre - Estratégia para todos.</p>
+            <p>Desenvolvido com ♟️ e acessibilidade.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

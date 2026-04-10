@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkmate | A Arte do Xadrez</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
+
+    <header>
+        <nav aria-label="Menu Principal">
+            <div class="logo">Checkmate</div>
+            <div class="controles-acessibilidade">
+                <button id="btn-contraste" aria-label="Alternar alto contraste">🌓</button>
+                <button id="font-down" aria-label="Diminuir fonte">A-</button>
+                <button id="font-up" aria-label="Aumentar fonte">A+</button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal">
+        <section id="hero" class="reveal">
+            <h1>Domine o Tabuleiro</h1>
+            <p>Do iniciante ao mestre: explore a profundidade estratégica do xadrez.</p>
+            <button class="btn-primary">Começar Agora</button>
+        </section>
+
+        <section id="pecas" class="reveal" aria-labelledby="titulo-pecas">
+            <h2 id="titulo-pecas">As Peças do Jogo</h2>
+            <div id="grid-pecas" class="grid-container">
+                </div>
+        </section>
+
+        <section id="mestres" class="reveal" aria-labelledby="titulo-mestres">
+            <h2 id="titulo-mestres">Grandes Mestres</h2>
+            <div class="carousel" role="region" aria-roledescription="carousel">
+                <div class="carousel-inner" id="carousel-content">
+                    </div>
+                <div class="carousel-controls">
+                    <button id="prev" aria-label="Slide anterior">❮</button>
+                    <button id="next" aria-label="Próximo slide">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="reveal" aria-labelledby="titulo-faq">
+            <h2 id="titulo-faq">Dúvidas Frequentes</h2>
+            <div id="accordion-container">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Checkmate - Desenvolvido com foco em acessibilidade.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+/* ============================================
+   DESIGN SYSTEM : ROOT VARIABLES
+   ============================================ */
+:root {
+    /* Cores primárias (edite aqui a paleta) */
+    --primary-900: #2c3e2f;
+    --primary-700: #4a6b4a;
+    --primary-500: #6b8c6b;
+    --primary-300: #a3c2a3;
+    --primary-100: #e8f0e8;
+    
+    /* Cores neutras */
+    --gray-900: #1a1a1a;
+    --gray-700: #4a4a4a;
+    --gray-500: #8a8a8a;
+    --gray-300: #d1d1d1;
+    --gray-100: #f5f5f5;
+    --white: #ffffff;
+    --black: #000000;
+    
+    /* Espaçamentos (Mobile-First) */
+    --space-xs: 0.5rem;    /* 8px */
+    --space-sm: 1rem;      /* 16px */
+    --space-md: 1.5rem;    /* 24px */
+    --space-lg: 2rem;      /* 32px */
+    --space-xl: 3rem;      /* 48px */
+    --space-2xl: 4rem;     /* 64px */
+    
+    /* Arredondamentos */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-full: 9999px;
+    
+    /* Tipografia base */
+    --font-base: 1rem;     /* 16px */
+    --font-scale: 1.25;
+    
+    /* Transições */
+    --transition: all 0.3s ease;
+}
+
+/* ============================================
+   RESET E BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.6;
+    color: var(--gray-900);
+    background-color: var(--white);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* ============================================
+   ALTO CONTRASTE (Classe .high-contrast)
+   ============================================ */
+body.high-contrast {
+    --primary-900: #ffff00;
+    --primary-700: #ffff00;
+    --primary-500: #ffff00;
+    --gray-900: #ffffff;
+    --gray-700: #ffffff;
+    --white: #000000;
+    --black: #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+body.high-contrast .btn-primary,
+body.high-contrast button,
+body.high-contrast .carousel-btn {
+    background-color: #ffff00;
+    color: #000000;
+    border: 2px solid #ffffff;
+}
+
+body.high-contrast a {
+    color: #ffff00;
+}
+
+/* ============================================
+   TIPOGRAFIA E AJUSTE DE FONTE (JS controla)
+   ============================================ */
+body.font-large {
+    --font-base: 1.2rem;
+}
+
+body.font-xlarge {
+    --font-base: 1.4rem;
+}
+
+/* ============================================
+   COMPONENTES GLOBAIS
+   ============================================ */
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-md) 0;
+}
+
+.section-title {
+    font-size: calc(var(--font-base) * 1.8);
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    color: var(--primary-700);
+}
+
+.btn-primary {
+    background-color: var(--primary-700);
+    color: var(--white);
+    border: none;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-900);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   HEADER (Flexbox)
+   ============================================ */
+header {
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.logo span {
+    font-size: 2rem;
+}
+
+nav ul {
+    display: flex;
+    gap: var(--space-md);
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--gray-700);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    color: var(--primary-700);
+}
+
+/* ============================================
+   HERO (CSS Grid)
+   ============================================ */
+.hero {
+    background: linear-gradient(135deg, var(--primary-100) 0%, var(--white) 100%);
+    padding: var(--space-2xl) 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;  /* Mobile: 1 coluna */
+    gap: var(--space-lg);
+    align-items: center;
+}
+
+/* Tablet e Desktop: altere aqui o grid-template-columns */
+@media (min-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr 1fr; /* ← ALTERE AQUI PARA MUDAR LAYOUT */
+    }
+}
+
+.hero-content h2 {
+    font-size: calc(var(--font-base) * 2.2);
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+}
+
+.highlight {
+    color: var(--primary-700);
+}
+
+.hero-image {
+    font-size: 8rem;
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ============================================
+   CARROSSEL (Layout Flex)
+   ============================================ */
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin: var(--space-lg) 0;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    width: 80%;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    list-style: none;
+    gap: var(--space-md);
+}
+
+.carousel-card {
+    min-width: 280px;
+    flex: 0 0 auto;
+    background: var(--primary-100);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.carousel-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+}
+
+.carousel-btn {
+    background: var(--primary-700);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: var(--transition);
+}
+
+.carousel-btn:hover {
+    background: var(--primary-900);
+}
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gray-300);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.indicator.active {
+    background: var(--primary-700);
+    width: 24px;
+    border-radius: var(--radius-full);
+}
+
+/* ============================================
+   GALERIA (CSS Grid DINÂMICO)
+   ============================================ */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* ← ALTERE AQUI COLUNAS */
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+}
+
+.gallery-card {
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.gallery-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-sm);
+}
+
+/* ============================================
+   ACORDEÃO (FAQ)
+   ============================================ */
+.accordion-item {
+    background: var(--gray-100);
+    margin-bottom: var(--space-sm);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.accordion-header {
+    background: var(--primary-100);
+    padding: var(--space-md);
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.accordion-header:hover {
+    background: var(--primary-300);
+}
+
+.accordion-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 var(--space-md);
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 300px;
+    padding: var(--space-md);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: var(--gray-900);
+    color: var(--gray-300);
+    text-align: center;
+    margin-top: var(--space-2xl);
+}
+
+/* ============================================
+   SCROLL REVEAL (Animações)
+   ============================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   TOOLBAR ACESSIBILIDADE
+   ============================================ */
+.accessibility-toolbar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--white);
+    border-radius: var(--radius-full);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    display: flex;
+    gap: 5px;
+    padding: 8px 12px;
+    z-index: 1000;
+    border: 1px solid var(--gray-300);
+}
+
+.accessibility-toolbar button {
+    background: var(--primary-700);
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}

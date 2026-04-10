@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Clube de Xadrez do Colégio Morski - Desenvolvendo mentes estratégicas através do xadrez. Participe das aulas, torneios e eventos.">
+    <title>Clube de Xadrez - Colégio Morski</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Botão de Acessibilidade Flutuante -->
+    <div class="accessibility-toolbar" role="toolbar" aria-label="Ferramentas de acessibilidade">
+        <button id="increase-font" aria-label="Aumentar fonte" title="Aumentar texto (Ctrl +)">A+</button>
+        <button id="decrease-font" aria-label="Diminuir fonte" title="Diminuir texto (Ctrl -)">A-</button>
+        <button id="high-contrast-toggle" aria-label="Ativar alto contraste" title="Modo alto contraste">🌓</button>
+    </div>
+
+    <header role="banner" aria-label="Cabeçalho principal">
+        <div class="container header-container">
+            <div class="logo" aria-label="Clube de Xadrez Morski - Logo">
+                <span role="img" aria-label="Ícone de cavalo de xadrez">♞</span>
+                <h1 id="typing-title">Clube Morski</h1>
+            </div>
+            
+            <!-- Botão Hamburguer -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <nav role="navigation" aria-label="Menu principal" id="mainNav">
+                <ul>
+                    <li><a href="#home" aria-current="location">Início</a></li>
+                    <li><a href="#beneficios">Atividades</a></li>
+                    <li><a href="#galeria">Conteúdo</a></li>
+                    <li><a href="#video">Vídeo</a></li>
+                    <li><a href="#faq">Dúvidas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero" aria-label="Seção principal de apresentação">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h2>Bem-vindo ao<br> <span class="highlight" id="dynamic-subtitle"></span></h2>
+                    <p>Desenvolvendo mentes estratégicas desde 2020. Aulas gratuitas, torneios internos e uma comunidade apaixonada por xadrez.</p>
+                    <button class="btn-primary" aria-label="Inscrever-se no clube">Quero Participar →</button>
+                </div>
+                <div class="hero-image" aria-hidden="true">
+                    <div class="chess-piece-animation">♛</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Vídeo de Boas-vindas -->
+        <section id="video" class="video-section" aria-labelledby="video-title">
+            <div class="container">
+                <h2 id="video-title" class="section-title">Vídeo de Boas-vindas</h2>
+                <div class="video-container">
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <div class="video-overlay">
+                            <div class="play-icon">▶</div>
+                            <p>Em breve: Vídeo de apresentação do Clube Morski</p>
+                            <small>Future video: youtube.com/@clubeMorski</small>
+                        </div>
+                        <!-- Substitua o src abaixo pelo link do seu vídeo quando estiver pronto -->
+                        <iframe 
+                            id="welcomeVideo"
+                            width="100%" 
+                            height="100%" 
+                            src="https://www.youtube.com/watch?v=nYhFI55MiBc&t=1s" 
+                            title="Vídeo de boas-vindas - Clube Morski" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Atividades (Carrossel) -->
+        <section id="beneficios" class="benefits" aria-labelledby="benefits-title">
+            <div class="container">
+                <h2 id="benefits-title" class="section-title">Nossas Atividades</h2>
+                
+                <!-- Carrossel -->
+                <div class="carousel-container" role="region" aria-label="Carrossel de atividades do clube">
+                    <button class="carousel-btn prev" aria-label="Atividade anterior" id="prevBenefit">❮</button>
+                    <div class="carousel-track-container">
+                        <ul class="carousel-track" id="benefitsTrack"></ul>
+                    </div>
+                    <button class="carousel-btn next" aria-label="Próxima atividade" id="nextBenefit">❯</button>
+                </div>
+                <div class="carousel-indicators" id="benefitsIndicators"></div>
+            </div>
+        </section>
+
+        <!-- Seção de Galeria / Conteúdo (Renderização Dinâmica) -->
+        <section id="galeria" class="gallery" aria-labelledby="gallery-title">
+            <div class="container">
+                <h2 id="gallery-title" class="section-title">Material do Clube</h2>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+        </section>
+
+        <!-- Seção FAQ (Sistema de Abas / Acordeão) -->
+        <section id="faq" class="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <h2 id="faq-title" class="section-title">Informações Importantes</h2>
+                <div class="accordion" id="accordionFaq"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo" aria-label="Rodapé">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>© 2025 Clube de Xadrez - Colégio Morski</p>
+                    <p>📍 Rua das Estratégias, 123 - Sala 42</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Professor Responsável: Carlos Alberto</h4>
+                    <div class="contact-links">
+                        <a href="https://instagram.com/prof.carlosmorski" target="_blank" rel="noopener noreferrer" aria-label="Instagram do professor">
+                            📷 Instagram: @prof.carlosmorski
+                        </a>
+                        <a href="mailto:prof.carlos@colegiomorski.edu.br" aria-label="Email do professor">
+                            📧 prof.carlos@colegiomorski.edu.br
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

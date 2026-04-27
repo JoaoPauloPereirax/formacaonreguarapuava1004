@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EduCode | Programação na Educação Básica</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonte para melhor legibilidade -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (gratuita) para ícones acessíveis -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header role="banner" aria-label="Cabeçalho principal">
+        <div class="container header-flex">
+            <div class="logo" aria-label="EduCode - Programação na escola">
+                <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                <span>Edu<span style="color: var(--primary);">Code</span></span>
+            </div>
+            <div class="accessibility-tools" role="group" aria-label="Ferramentas de acessibilidade">
+                <button id="decreaseFont" aria-label="Diminuir tamanho da fonte" title="Diminuir texto">A-</button>
+                <button id="resetFont" aria-label="Tamanho normal da fonte" title="Fonte padrão">A</button>
+                <button id="increaseFont" aria-label="Aumentar tamanho da fonte" title="Aumentar texto">A+</button>
+                <button id="contrastToggle" aria-label="Ativar alto contraste" title="Alto contraste">
+                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Seção Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <h1 id="hero-title">Programar na escola é <span class="highlight">construir o futuro</span></h1>
+                <p>Mais do que linhas de código: lógica, criatividade, protagonismo e preparo para um mundo com Inteligência Artificial.</p>
+                <button class="btn-primary" aria-label="Saiba mais sobre os benefícios" id="ctaButton">Explorar benefícios <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+        </section>
+
+        <!-- Seção: Benefícios (renderizada dinamicamente) -->
+        <section id="benefits" class="benefits" aria-labelledby="benefits-title">
+            <div class="container">
+                <h2 id="benefits-title">🧠 Por que aprender programação?</h2>
+                <div class="benefits-grid" id="benefitsGrid">
+                    <!-- Cards serão inseridos via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Carrossel - Depoimentos ou ferramentas -->
+        <section class="carousel-section" aria-labelledby="carousel-title">
+            <div class="container">
+                <h2 id="carousel-title">🎓 Ferramentas e depoimentos</h2>
+                <div class="carousel-container" role="region" aria-label="Carrossel de depoimentos">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Itens dinâmicos via JS -->
+                    </div>
+                    <button class="carousel-btn prev" aria-label="Anterior" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" aria-label="Próximo" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </section>
+
+        <!-- Seção: Acordeão (Perguntas frequentes / impacto IA) -->
+        <section class="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <h2 id="faq-title">🤖 Programação e IA: conexão essencial</h2>
+                <div class="accordion" id="accordion">
+                    <!-- Itens do acordeão dinâmicos via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: CTA Final -->
+        <section class="cta-final" aria-labelledby="cta-final-title">
+            <div class="container">
+                <h2 id="cta-final-title">Pronto para transformar a educação?</h2>
+                <p>Incluir programação é investir no pensamento crítico e na autonomia.</p>
+                <button class="btn-primary" aria-label="Quero saber mais">Quero implementar na escola <i class="fas fa-graduation-cap"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 EduCode - Programação na Educação Básica. Todos os direitos reservados.</p>
+            <p>Acessibilidade em primeiro lugar.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

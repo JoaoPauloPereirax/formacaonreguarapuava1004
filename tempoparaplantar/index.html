@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Plante e colha com inteligência usando previsão do tempo e dados da região de Pinhão-PR">
+    <title>AgroClima Pinhão | Previsão do Tempo para Agricultura</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link" aria-label="Pular para o conteúdo principal">Pular para o conteúdo principal</a>
+
+    <header class="header" role="banner" aria-label="Cabeçalho do site">
+        <div class="container header-container">
+            <div class="logo" aria-label="AgroClima Pinhão - Logo">
+                <i class="bi bi-cloud-sun-rain-fill" aria-hidden="true"></i>
+                <span>AgroClima <strong>Pinhão</strong></span>
+            </div>
+
+            <div class="accessibility-tools" aria-label="Ferramentas de acessibilidade">
+                <button id="decrease-font" class="access-btn" aria-label="Diminuir fonte">A-</button>
+                <button id="reset-font" class="access-btn" aria-label="Fonte padrão">A</button>
+                <button id="increase-font" class="access-btn" aria-label="Aumentar fonte">A+</button>
+                <button id="high-contrast-toggle" class="access-btn" aria-label="Ativar modo de alto contraste">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <nav class="main-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#importance">Importância</a></li>
+                    <li><a href="#cultures">Cultivos</a></li>
+                    <li><a href="#media">Galeria</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                    <li><a href="#faq">História</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" aria-label="Menu mobile" aria-expanded="false">
+                <i class="bi bi-list" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero" aria-label="Seção principal de apresentação">
+            <div class="container hero-container">
+                <div class="hero-content scroll-reveal">
+                    <h1>Previsão do Tempo para <span class="highlight">Plantar e Colher</span> com Inteligência</h1>
+                    <p>Na região de Pinhão-PR, cada estação define o sucesso da sua safra. Acesse dados meteorológicos precisos e maximize sua produtividade.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="weather-demo" aria-label="Ver previsão demonstrativa">
+                            <i class="bi bi-cloud-sun" aria-hidden="true"></i> Ver Previsão
+                        </button>
+                        <button class="btn btn-secondary" id="scrollToQuiz" aria-label="Testar conhecimentos">
+                            <i class="bi bi-question-circle" aria-hidden="true"></i> Teste seus Conhecimentos
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image scroll-reveal" aria-hidden="true">
+                    <i class="bi bi-tractor"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrossel de Previsão -->
+        <section class="weather-carousel-section" aria-label="Previsão do tempo para os próximos dias">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">Previsão para os Próximos Dias</h2>
+                <div class="carousel-container scroll-reveal" role="region" aria-label="Carrossel de previsões">
+                    <button class="carousel-btn prev-btn" aria-label="Previsão anterior">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <div class="carousel-track-wrapper">
+                        <div class="carousel-track" id="weatherCarousel"></div>
+                    </div>
+                    <button class="carousel-btn next-btn" aria-label="Próxima previsão">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators" aria-label="Indicadores de slide"></div>
+            </div>
+        </section>
+
+        <!-- Importância da Previsão -->
+        <section id="importance" class="importance" aria-label="Importância da previsão do tempo para agricultura">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">Por que a Previsão do Tempo é <span class="highlight">Fundamental</span>?</h2>
+                <div class="importance-grid" id="importanceGrid"></div>
+            </div>
+        </section>
+
+        <!-- Cultivos com Sistema de Abas (CORRIGIDO) -->
+        <section id="cultures" class="cultures" aria-label="Cultivos recomendados por estação">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">🌾 Época de Plantar Cada Cultivo</h2>
+                <p class="section-subtitle scroll-reveal">Baseado no clima de Pinhão-PR | Temperatura ideal e período recomendado</p>
+                
+                <div class="tabs-container scroll-reveal">
+                    <div class="tabs-buttons" role="tablist" aria-label="Cultivos por estação">
+                        <button class="tab-btn active" data-season="spring" role="tab" aria-selected="true">
+                            <i class="bi bi-flower1"></i> Primavera (Set-Nov)
+                        </button>
+                        <button class="tab-btn" data-season="summer" role="tab" aria-selected="false">
+                            <i class="bi bi-sun"></i> Verão (Dez-Fev)
+                        </button>
+                        <button class="tab-btn" data-season="autumn" role="tab" aria-selected="false">
+                            <i class="bi bi-leaf"></i> Outono (Mar-Mai)
+                        </button>
+                        <button class="tab-btn" data-season="winter" role="tab" aria-selected="false">
+                            <i class="bi bi-snow"></i> Inverno (Jun-Ago)
+                        </button>
+                    </div>
+                    <div class="tab-contents" id="tabContents"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria de Mídia (Imagens e Vídeos) -->
+        <section id="media" class="media-gallery" aria-label="Galeria de imagens e vídeos sobre agricultura">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">📸 Agricultura em Pinhão-PR</h2>
+                <p class="section-subtitle scroll-reveal">Veja imagens e vídeos inspiradores da nossa região</p>
+                
+                <div class="gallery-grid scroll-reveal" id="galleryGrid"></div>
+                
+                <!-- Vídeo em Destaque -->
+                <div class="featured-video scroll-reveal">
+                    <h3>🎥 Dica do Especialista: Importância do Clima na Agricultura</h3>
+                    <div class="video-wrapper">
+                        <iframe 
+                            src="./assets/videos/AgroClima_Pinhão.mp4" 
+                            title="Vídeo sobre clima e agricultura"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-note">*Nota: Vídeo demonstrativo. Em breve conteúdo exclusivo sobre a região de Pinhão-PR.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ INTERATIVO -->
+        <section id="quiz" class="quiz-section" aria-label="Quiz sobre clima e agricultura">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">🌱 Quiz do Agricultor</h2>
+                <p class="section-subtitle scroll-reveal">Teste seus conhecimentos sobre clima e épocas de plantio!</p>
+                
+                <div class="quiz-container scroll-reveal" id="quizContainer">
+                    <div class="quiz-header">
+                        <div class="quiz-progress">
+                            <span id="quizCounter">Questão 1 de 5</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="quiz-score" id="quizScore">⭐ Pontuação: 0</div>
+                    </div>
+                    
+                    <div id="quizQuestion" class="quiz-question"></div>
+                    <div id="quizOptions" class="quiz-options"></div>
+                    
+                    <div class="quiz-buttons">
+                        <button id="prevQuestion" class="btn btn-secondary" disabled>◀ Anterior</button>
+                        <button id="nextQuestion" class="btn btn-primary">Próxima ▶</button>
+                        <button id="restartQuiz" class="btn btn-secondary" style="display: none;">🔄 Refazer Quiz</button>
+                    </div>
+                    
+                    <div id="quizResult" class="quiz-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos -->
+        <section id="testimonials" class="testimonials" aria-label="Depoimentos de agricultores">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">💚 Quem Confia no Clima</h2>
+                <div class="testimonials-grid" id="testimonialsGrid"></div>
+            </div>
+        </section>
+
+        <!-- FAQ Acordeão -->
+        <section id="faq" class="faq" aria-label="Perguntas frequentes">
+            <div class="container">
+                <h2 class="section-title scroll-reveal">História em Quadrinhos</h2>
+                <img src="./assets/images/quadrinho.png" 
+     alt="História sobre a importância da previsão do tempo para a agricultura"
+     style="max-width: 100%; height: auto;">
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo" aria-label="Rodapé">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>AgroClima Pinhão</h3>
+                    <p>🌱 Tecnologia e natureza caminhando juntas para o desenvolvimento sustentável da agricultura na região de Pinhão-PR.</p>
+                    <p><strong>🚀 Em breve:</strong> Integração com API da Simepar para dados em tempo real.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>📞 Contato</h4>
+                    <p><i class="bi bi-envelope"></i> agroclima@pinhão.pr.gov.br</p>
+                    <p><i class="bi bi-telephone"></i> (42) 99999-1234</p>
+                    <p><i class="bi bi-geo-alt"></i> Pinhão-PR, Brasil</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgroClima Pinhão - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

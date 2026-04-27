@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Agrinho 2025 | Agro Forte + Futuro Sustentável</title>
+    <!-- Font Awesome 6 (gratuito) para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: tipografia moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F7F2;
+            color: #1E2F23;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* paleta: verde agro, terra, energia */
+        :root {
+            --verde-agro: #2C6E2F;
+            --verde-claro: #4B9E4F;
+            --verde-grama: #86B37B;
+            --terra: #B46A3B;
+            --ouro: #E6B42C;
+            --bege: #FDF8E7;
+            --cinza-solo: #E9EDE4;
+            --texto-escuro: #1C2A1E;
+        }
+
+        /* container padrão */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header com fundo vibrante */
+        .hero {
+            background: linear-gradient(135deg, var(--verde-agro) 0%, #1F4F21 100%);
+            color: white;
+            padding: 60px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: "🌱";
+            font-size: 260px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -40px;
+            right: -30px;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .logo-text h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-weight: 500;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .btn-saiba {
+            background: var(--ouro);
+            color: #1E3A1E;
+            border: none;
+            padding: 14px 32px;
+            font-weight: 700;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-saiba:hover {
+            background: #f5c542;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .hero-stats {
+            flex: 0.8;
+            background: rgba(255,255,240,0.12);
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,200,0.3);
+        }
+
+        .counter-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--ouro);
+        }
+
+        /* cards de pilares */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 60px 0 40px;
+            color: var(--verde-agro);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--ouro);
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 24px;
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+            border-bottom: 4px solid var(--verde-claro);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 36px -16px rgba(44,110,47,0.25);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--terra);
+            background: var(--bege);
+            padding: 16px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #3e4a3c;
+        }
+
+        /* Simulador interativo */
+        .simulator {
+            background: var(--cinza-solo);
+            border-radius: 48px;
+            padding: 48px 32px;
+            margin: 40px 0 60px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 12px 20px rgba(0,0,0,0.05);
+        }
+
+        .sim-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sim-info {
+            flex: 1.2;
+        }
+
+        .sim-info h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--verde-agro);
+            margin-bottom: 16px;
+        }
+
+        .control-group {
+            margin: 20px 0;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: #cbdcc3;
+            accent-color: var(--verde-agro);
+        }
+
+        .valor-display {
+            font-weight: 800;
+            color: var(--terra);
+            background: white;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        .resultado-sustentavel {
+            background: #1E3A1E;
+            color: #f9f3da;
+            padding: 28px;
+            border-radius: 32px;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 12px 18px rgba(0,0,0,0.1);
+        }
+
+        .resultado-sustentavel h4 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .nota-impacto {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--ouro);
+            margin: 16px 0;
+        }
+
+        .badge-sustentavel {
+            background: #2C6E2F;
+            padding: 8px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* depoimento / futuro */
+        .depoimento {
+            background: var(--bege);
+            border-radius: 48px;
+            padding: 48px 32px;
+            margin: 30px 0 50px;
+            text-align: center;
+        }
+
+        .depoimento i {
+            font-size: 3rem;
+            color: var(--ouro);
+            opacity: 0.7;
+        }
+
+        .depoimento p {
+            font-size: 1.4rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 20px auto;
+            font-weight: 500;
+        }
+
+        /* rodapé */
+        footer {
+            background: var(--texto-escuro);
+            color: #ddddc7;
+            padding: 48px 0 32px;
+            margin-top: 60px;
+        }
+
+        .footer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .social i {
+            font-size: 1.8rem;
+            margin-right: 18px;
+            color: var(--verde-grama);
+            transition: 0.2s;
+        }
+
+        /* responsivo */
+        @media (max-width: 800px) {
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .hero-stats {
+                flex: 1;
+            }
+            .sim-flex {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        button, .btn-saiba {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO: Agro Forte + Futuro Sustentável -->
+<section class="hero">
+    <div class="container">
+        <div class="logo-area">
+            <div class="logo-icon">🌾⚡</div>
+            <div class="logo-text">
+                <h1>Agrinho 2025</h1>
+                <span>Programação | Inovação & Sustentabilidade</span>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Tenha <span style="color:#FFDE8D;">Agro Forte</span> <br> e Futuro Sustentável</h2>
+                <p>Tecnologia aliada à terra: produção que respeita o amanhã, colheita que alimenta o mundo com equilíbrio.</p>
+                <button class="btn-saiba" id="btnExplorar">🌱 Explorar práticas <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="hero-stats">
+                <div class="counter-number" id="dynamicCounter">+0</div>
+                <div style="font-size: 1.1rem; font-weight: 500;">hectares regenerados <br> com agricultura sustentável</div>
+                <div style="margin-top: 15px;"><i class="fas fa-leaf"></i> Meta 2030: carbono neutro</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Pilares do projeto agrinho -->
+    <h2 class="section-title">🌿 Pilares do Agro Sustentável</h2>
+    <div class="cards-grid">
+        <div class="card">
+            <i class="fas fa-tractor"></i>
+            <h3>Agro Forte</h3>
+            <p>Inovação, maquinário eficiente e manejo de precisão para alta produtividade com menor impacto ambiental.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-seedling"></i>
+            <h3>Solo Vivo</h3>
+            <p>Recuperação de pastagens, plantio direto e bioinsumos garantindo fertilidade para as próximas gerações.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-solar-panel"></i>
+            <h3>Energia Limpa</h3>
+            <p>Biogás, solar e eficiência energética no campo reduzem emissões e fortalecem a economia circular.</p>
+        </div>
+    </div>
+
+    <!-- SIMULADOR INTERATIVO: "Índice Agro Sustentável" (JavaScript puro) -->
+    <div class="simulator">
+        <div class="sim-flex">
+            <div class="sim-info">
+                <h3><i class="fas fa-chart-line"></i> Simulador de Impacto Sustentável</h3>
+                <p>Ajuste os parâmetros da sua propriedade e veja o potencial para um <strong>futuro verde e forte</strong>.</p>
+                <div class="control-group">
+                    <label><i class="fas fa-water"></i> Uso consciente da água (%) <span id="aguaVal" class="valor-display">50%</span></label>
+                    <input type="range" id="aguaSlider" min="0" max="100" value="68" step="1">
+                </div>
+                <div class="control-group">
+                    <label><i class="fas fa-leaf"></i> Área com bioinsumos / rotação (%) <span id="bioVal" class="valor-display">55%</span></label>
+                    <input type="range" id="bioSlider" min="0" max="100" value="55" step="1">
+                </div>
+                <div class="control-group">
+                    <label><i class="fas fa-charging-station"></i> Energia renovável no agro (%) <span id="energiaVal" class="valor-display">40%</span></label>
+                    <input type="range" id="energiaSlider" min="0" max="100" value="40" step="1">
+                </div>
+            </div>
+            <div class="resultado-sustentavel" id="resultPanel">
+                <h4><i class="fas fa-star-of-life"></i> Índice Agro + Futuro</h4>
+                <div class="nota-impacto" id="scoreImpacto">--</div>
+                <div id="mensagemDinamica">🌎 Movimento por um agro regenerativo</div>
+                <div class="badge-sustentavel" id="badgeNivel">🌱 Em evolução</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de compromisso e depoimento futurista -->
+    <div class="depoimento">
+        <i class="fas fa-quote-left"></i>
+        <p>"Produzir alimentos sem destruir o amanhã é o maior legado do agro forte. A sustentabilidade é a única colheita que nunca acaba."</p>
+        <div style="margin-top: 16px; font-weight: 700;">— Movimento Agrinho 2025</div>
+    </div>
+
+    <!-- Práticas sustentáveis com contador animado -->
+    <h2 class="section-title">🚜 Práticas que transformam</h2>
+    <div class="cards-grid" style="margin-bottom: 20px;">
+        <div class="card">
+            <i class="fas fa-recycle"></i>
+            <h3>Integração Lavoura-Pecuária-Floresta</h3>
+            <p>Diversificação e sequestro de carbono, aumentando a resiliência do sistema.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-tint"></i>
+            <h3>Captação de Água da Chuva</h3>
+            <p>Redução da pegada hídrica e segurança hídrica para períodos de estiagem.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-chart-simple"></i>
+            <h3>Agricultura de Precisão Digital</h3>
+            <p>Sensores, drones e IA para reduzir insumos e aumentar eficiência.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-flex">
+            <div>
+                <div class="footer-logo">🌿 Agrinho | Agro Forte + Sustentável</div>
+                <p style="margin-top: 12px;">Projeto de programação - Inspirado no futuro do campo <br> Juntos por um agro produtivo e responsável.</p>
+            </div>
+            <div class="social">
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-youtube"></i>
+                <p style="margin-top: 15px;">contato@agrofuturo.agrinho</p>
+            </div>
+        </div>
+        <hr style="margin: 28px 0 20px; border-color: #426B3A;">
+        <p style="text-align: center; font-size: 0.85rem;">© 2025 Programa Agrinho - Tecnologia, campo e sustentabilidade em sintonia.</p>
+    </div>
+</footer>
+
+<script>
+    (function(){
+        // ------------------- Contador animado (hectares regenerados) ------------------
+        const counterElement = document.getElementById('dynamicCounter');
+        let currentCount = 0;
+        const targetCount = 12580; // hectares regenerados (exemplo)
+        const duration = 2000; // 2 segundos
+        const stepTime = 20;
+        const steps = duration / stepTime;
+        const increment = targetCount / steps;
+
+        function updateCounter() {
+            if (currentCount < targetCount) {
+                currentCount += increment;
+                if (currentCount > targetCount) currentCount = targetCount;
+                counterElement.innerText = '+' + Math.floor(currentCount).toLocaleString('pt-BR');
+                requestAnimationFrame(() => setTimeout(updateCounter, stepTime));
+            } else {
+                counterElement.innerText = '+' + targetCount.toLocaleString('pt-BR');
+            }
+        }
+        // Inicia contagem quando a página carregar, mas com delay suave
+        window.addEventListener('load', () => {
+            setTimeout(updateCounter, 500);
+        });
+
+        // ------------------- SIMULADOR SUSTENTÁVEL (JS puro) ------------------
+        const aguaSlider = document.getElementById('aguaSlider');
+        const bioSlider = document.getElementById('bioSlider');
+        const energiaSlider = document.getElementById('energiaSlider');
+        const aguaVal = document.getElementById('aguaVal');
+        const bioVal = document.getElementById('bioVal');
+        const energiaVal = document.getElementById('energiaVal');
+        const scoreImpacto = document.getElementById('scoreImpacto');
+        const mensagemDinamica = document.getElementById('mensagemDinamica');
+        const badgeNivel = document.getElementById('badgeNivel');
+
+        // Função para atualizar todos os displays e calcular o índice
+        function atualizarSimulador() {
+            const agua = parseInt(aguaSlider.value, 10);
+            const bio = parseInt(bioSlider.value, 10);
+            const energia = parseInt(energiaSlider.value, 10);
+            
+            aguaVal.innerText = agua + '%';
+            bioVal.innerText = bio + '%';
+            energiaVal.innerText = energia + '%';
+            
+            // Cálculo de índice sustentável: ponderação equilibrada (0 a 100)
+            // peso: água 30% , bioinsumos 40% , energia renovável 30%
+            let indice = (agua * 0.30) + (bio * 0.40) + (energia * 0.30);
+            indice = Math.min(100, Math.max(0, indice));
+            const nota = indice.toFixed(1);
+            scoreImpacto.innerText = nota + '/100';
+            
+            // Lógica de mensagens e selo de sustentabilidade
+            if (indice >= 80) {
+                mensagemDinamica.innerHTML = "🏆 Excelente! Agro Forte e Futuro Sustentável consolidado! Parceria com a natureza de alto nível.";
+                badgeNivel.innerHTML = "🌟 Nível Ouro Sustentável";
+                badgeNivel.style.background = "#D4AF37";
+                badgeNivel.style.color = "#1E3A1E";
+            } 
+            else if (indice >= 60) {
+                mensagemDinamica.innerHTML = "🌿 Bom caminho! Práticas sustentáveis em evolução, continue investindo em bioinsumos e eficiência hídrica.";
+                badgeNivel.innerHTML = "🍃 Nível Prata AgroVerde";
+                badgeNivel.style.background = "#88B04B";
+                badgeNivel.style.color = "#1C2F1A";
+            }
+            else if (indice >= 35) {
+                mensagemDinamica.innerHTML = "🌱 Potencial de crescimento! Adote novas tecnologias e aumente o uso de energias renováveis.";
+                badgeNivel.innerHTML = "🟢 Nível Bronze Regenerativo";
+                badgeNivel.style.background = "#CD7F32";
+                badgeNivel.style.color = "#2C2B1F";
+            }
+            else {
+                mensagemDinamica.innerHTML = "⚠️ Desafios identificados. Invista em manejo sustentável para garantir o futuro do agro.";
+                badgeNivel.innerHTML = "🌎 Em transição ecológica";
+                badgeNivel.style.background = "#5C6E4A";
+                badgeNivel.style.color = "#F9F1D9";
+            }
+
+            // efeito de destaque adicional
+            if(indice >= 90){
+                scoreImpacto.style.textShadow = "0 0 6px #FFD966";
+            } else {
+                scoreImpacto.style.textShadow = "none";
+            }
+        }
+        
+        // Eventos dos sliders
+        aguaSlider.addEventListener('input', atualizarSimulador);
+        bioSlider.addEventListener('input', atualizarSimulador);
+        energiaSlider.addEventListener('input', atualizarSimulador);
+        
+        // Inicializar valores padrão e simulador
+        atualizarSimulador();
+        
+        // ------------------- BOTÃO EXPLORAR: scroll suave + alerta educativo --------------
+        const btnExplorar = document.getElementById('btnExplorar');
+        btnExplorar.addEventListener('click', () => {
+            // Rola até a seção do simulador para engajar
+            const simulatorSection = document.querySelector('.simulator');
+            if(simulatorSection) {
+                simulatorSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Pequeno feedback interativo
+                const originalText = btnExplorar.innerHTML;
+                btnExplorar.innerHTML = '🌍 Simule agora! <i class="fas fa-chart-simple"></i>';
+                setTimeout(() => {
+                    btnExplorar.innerHTML = originalText;
+                }, 1800);
+                // Cria uma notificação amigável
+                const notif = document.createElement('div');
+                notif.innerText = "✨ Ajuste os sliders e veja o impacto sustentável da sua propriedade! ✨";
+                notif.style.position = 'fixed';
+                notif.style.bottom = '30px';
+                notif.style.left = '50%';
+                notif.style.transform = 'translateX(-50%)';
+                notif.style.backgroundColor = '#2C6E2F';
+                notif.style.color = 'white';
+                notif.style.padding = '12px 24px';
+                notif.style.borderRadius = '60px';
+                notif.style.fontWeight = 'bold';
+                notif.style.zIndex = '999';
+                notif.style.boxShadow = '0 6px 14px black';
+                notif.style.fontSize = '0.9rem';
+                document.body.appendChild(notif);
+                setTimeout(() => {
+                    notif.style.opacity = '0';
+                    setTimeout(() => notif.remove(), 800);
+                }, 3000);
+            }
+        });
+        
+        // animação extra nos cards - interação leve
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                card.style.transition = '0.2s ease';
+            });
+        });
+
+        // Injeção de um dado dinâmico no rodapé: ano atual
+        const footerYear = document.querySelector('footer p:last-child');
+        if(footerYear) {
+            const currentYear = new Date().getFullYear();
+            footerYear.innerHTML = `© ${currentYear} Programa Agrinho - Tecnologia, campo e sustentabilidade em sintonia.`;
+        }
+
+        // Exibe uma mensagem de boas vindas no console (opcional)
+        console.log('%c🌾 Agro Forte + Futuro Sustentável | Projeto Agrinho 2025 🌎', 'color: #2C6E2F; font-size: 16px; font-weight: bold;');
+    })();
+</script>
+</body>
+</html>

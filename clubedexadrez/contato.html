@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Clube Morski - Contato</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos da página de contato - SEM ROLAGEM */
+        .contact-page-container {
+            height: calc(100vh - var(--header-height) - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: var(--space-md);
+        }
+        
+        .contact-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+            height: 100%;
+            max-height: calc(100vh - var(--header-height) - 100px);
+        }
+        
+        @media (min-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Coluna de informações */
+        .contact-info-column {
+            background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-900) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        
+        .contact-info-column::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .contact-info-column h2 {
+            font-size: 1.8rem;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .contact-info-column h2 span {
+            font-size: 2rem;
+        }
+        
+        .contact-info-column p {
+            margin-bottom: var(--space-lg);
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .contact-detail-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-sm);
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        
+        .contact-detail-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+        
+        .detail-icon {
+            font-size: 1.8rem;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .detail-content h4 {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+        
+        .detail-content p, .detail-content a {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .detail-content a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+            justify-content: center;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .social-link:hover {
+            background: var(--accent-700);
+            transform: translateY(-3px);
+        }
+        
+        /* Coluna do formulário */
+        .contact-form-column {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        
+        .contact-form-column::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .contact-form-column h2 {
+            font-size: 1.8rem;
+            color: var(--primary-700);
+            margin-bottom: var(--space-md);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-700);
+            box-shadow: 0 0 0 3px rgba(44,82,130,0.1);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-700);
+            color: white;
+            border: none;
+            padding: var(--space-md);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: var(--space-sm);
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-900);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .form-status {
+            margin-top: var(--space-md);
+            padding: var(--space-sm);
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .form-status.success {
+            display: block;
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .form-status.error {
+            display: block;
+            background: #f44336;
+            color: white;
+        }
+        
+        /* Alto contraste */
+        body.high-contrast .contact-info-column {
+            background: #000;
+            border: 2px solid #FFFF00;
+        }
+        
+        body.high-contrast .contact-form-column {
+            border: 2px solid #FFFF00;
+        }
+        
+        body.high-contrast .form-group input:focus {
+            border-color: #FFFF00;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .contact-page-container {
+                height: auto;
+                min-height: calc(100vh - var(--header-height) - 80px);
+                overflow-y: auto;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+                height: auto;
+            }
+            
+            .contact-info-column,
+            .contact-form-column {
+                padding: var(--space-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="accessibility-toolbar">
+        <button id="increase-font">A+</button>
+        <button id="decrease-font">A-</button>
+        <button id="high-contrast-toggle">🌓</button>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="location.href='index.html'">
+                <span>♞</span>
+                <h1>Clube Morski</h1>
+            </div>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="atividades.html">Atividades</a></li>
+                    <li><a href="horarios.html">Horários</a></li>
+                    <li><a href="conteudo.html">Conteúdo</a></li>
+                    <li><a href="desafio.html">Desafio</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contato.html" class="active">Contato</a></li>
+                    <li><a href="inscricao.html">Inscreva-se</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="contact-page-container">
+            <div class="contact-wrapper">
+                <!-- Coluna da Esquerda - Informações -->
+                <div class="contact-info-column">
+                    <h2>
+                        <span>📬</span>
+                        Fale Conosco
+                    </h2>
+                    <p>Estamos aqui para ajudar! Entre em contato com o Clube Morski para tirar dúvidas, fazer inscrições ou saber mais sobre nossas atividades.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <div class="detail-icon">👨‍🏫</div>
+                            <div class="detail-content">
+                                <h4>Professor Responsável</h4>
+                                <p>Carlos Alberto</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail-item">
+                            <div class="detail-icon">📧</div>
+                            <div class="detail-content">
+                                <h4>E-mail</h4>
+                                <a href="mailto:prof.carlos@colegiomorski.edu.br">prof.carlos@colegiomorski.edu.br</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail-item">
+                            <div class="detail-icon">📷</div>
+                            <div class="detail-content">
+                                <h4>Instagram</h4>
+                                <a href="https://instagram.com/prof.carlosmorski" target="_blank">@prof.carlosmorski</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail-item">
+                            <div class="detail-icon">📍</div>
+                            <div class="detail-content">
+                                <h4>Localização</h4>
+                                <p>Colégio Morski - Sala 42, Bloco B<br>Rua das Estratégias, 123</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail-item">
+                            <div class="detail-icon">⏰</div>
+                            <div class="detail-content">
+                                <h4>Horário de Funcionamento</h4>
+                                <p>Quarta e Sexta: 14h - 18h<br>Sábado: 9h - 12h</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://instagram.com/prof.carlosmorski" target="_blank" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="mailto:prof.carlos@colegiomorski.edu.br" class="social-link" aria-label="E-mail">📧</a>
+                        <a href="#" class="social-link" aria-label="WhatsApp" onclick="alert('WhatsApp: (11) 99999-9999')">💬</a>
+                        <a href="#" class="social-link" aria-label="YouTube" onclick="alert('YouTube: @clubeMorski')">▶️</a>
+                    </div>
+                </div>
+                
+                <!-- Coluna da Direita - Formulário -->
+                <div class="contact-form-column">
+                    <h2>Envie sua Mensagem</h2>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="Seu nome">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Telefone (opcional)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(11) 99999-9999">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Assunto *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Selecione...</option>
+                                <option value="inscricao">Inscrição no Clube</option>
+                                <option value="duvida">Dúvida sobre atividades</option>
+                                <option value="sugestao">Sugestão</option>
+                                <option value="parceria">Parceria</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensagem *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Digite sua mensagem aqui..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            ✉️ Enviar Mensagem
+                        </button>
+                        
+                        <div id="formStatus" class="form-status"></div>
+                    </form>
+                    
+                    <p style="text-align: center; font-size: 0.75rem; color: var(--gray-500); margin-top: var(--space-md);">
+                        * Campos obrigatórios. Sua mensagem será respondida em até 48h.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Clube de Xadrez - Colégio Morski | ♞ Estratégia para todos</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // FUNÇÕES DA PÁGINA DE CONTATO
+        // ============================================
+        
+        // Máscara para telefone
+        function maskPhone(phone) {
+            phone = phone.replace(/\D/g, '');
+            if (phone.length <= 11) {
+                phone = phone.replace(/^(\d{2})(\d)/g, '($1) $2');
+                phone = phone.replace(/(\d{5})(\d{4})/, '$1-$2');
+            }
+            return phone;
+        }
+        
+        // Aplicar máscara ao campo de telefone
+        const phoneInput = document.getElementById('phone');
+        if (phoneInput) {
+            phoneInput.addEventListener('input', (e) => {
+                e.target.value = maskPhone(e.target.value);
+            });
+        }
+        
+        // Envio do formulário
+        const form = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Coletar dados
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    date: new Date().toLocaleString('pt-BR')
+                };
+                
+                // Validar campos obrigatórios
+                if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+                    showFormStatus('Por favor, preencha todos os campos obrigatórios.', 'error');
+                    return;
+                }
+                
+                // Validar e-mail
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(formData.email)) {
+                    showFormStatus('Por favor, insira um e-mail válido.', 'error');
+                    return;
+                }
+                
+                // Mostrar loading
+                const submitBtn = form.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '⏳ Enviando...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Simular envio (aqui você pode integrar com um backend real)
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    
+                    // Salvar no localStorage como histórico (opcional)
+                    let messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
+                    messages.push({ ...formData, id: Date.now() });
+                    localStorage.setItem('contactMessages', JSON.stringify(messages));
+                    
+                    // Mostrar sucesso
+                    showFormStatus(`
+                        ✅ Mensagem enviada com sucesso!<br>
+                        <strong>${formData.name}</strong>, entraremos em contato em breve.
+                    `, 'success');
+                    
+                    // Limpar formulário
+                    form.reset();
+                    
+                    // Opcional: enviar para um serviço como Formspree ou EmailJS
+                    // Descomente abaixo se tiver um endpoint real
+                    /*
+                    const response = await fetch('https://formspree.io/f/seu-id', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                    if (!response.ok) throw new Error('Erro no envio');
+                    */
+                    
+                } catch (error) {
+                    console.error('Erro:', error);
+                    showFormStatus('❌ Erro ao enviar mensagem. Tente novamente ou envie um e-mail direto.', 'error');
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
+        function showFormStatus(message, type) {
+            formStatus.innerHTML = message;
+            formStatus.className = `form-status ${type}`;
+            
+            setTimeout(() => {
+                formStatus.className = 'form-status';
+            }, 5000);
+        }
+        
+        // ============================================
+        // FUNÇÕES GLOBAIS (Menu, Acessibilidade)
+        // ============================================
+        
+        function initHamburger() {
+            const btn = document.getElementById('hamburgerBtn');
+            const nav = document.getElementById('mainNav');
+            if (!btn || !nav) return;
+            
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    btn.classList.remove('active');
+                    nav.classList.remove('active');
+                });
+            });
+        }
+        
+        function initAccessibility() {
+            const increase = document.getElementById('increase-font');
+            const decrease = document.getElementById('decrease-font');
+            const contrast = document.getElementById('high-contrast-toggle');
+            let level = 0;
+            
+            const savedFont = localStorage.getItem('fontLevel');
+            if (savedFont) { level = parseInt(savedFont); updateFont(); }
+            
+            function updateFont() {
+                document.body.classList.remove('font-large', 'font-xlarge');
+                if (level === 1) document.body.classList.add('font-large');
+                if (level === 2) document.body.classList.add('font-xlarge');
+            }
+            
+            increase?.addEventListener('click', () => {
+                if (level < 2) { level++; updateFont(); localStorage.setItem('fontLevel', level); }
+            });
+            decrease?.addEventListener('click', () => {
+                if (level > 0) { level--; updateFont(); localStorage.setItem('fontLevel', level); }
+            });
+            
+            const savedContrast = localStorage.getItem('highContrast') === 'true';
+            if (savedContrast) document.body.classList.add('high-contrast');
+            
+            contrast?.addEventListener('click', () => {
+                document.body.classList.toggle('high-contrast');
+                localStorage.setItem('highContrast', document.body.classList.contains('high-contrast'));
+            });
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            initHamburger();
+            initAccessibility();
+        });
+    </script>
+</body>
+</html>

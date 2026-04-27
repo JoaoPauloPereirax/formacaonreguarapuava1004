@@ -1,0 +1,317 @@
+/* ==========================================
+   DESIGN SYSTEM (VARIÁVEIS GLOBAIS)
+   ========================================== */
+:root {
+    /* Paleta de cores principal */
+    --primary: #2b5f8a;
+    --primary-dark: #1e3e5c;
+    --primary-light: #eef5fa;
+    --secondary: #f4a261;
+    --secondary-dark: #e76f51;
+    --text-dark: #1e2a3e;
+    --text-light: #f8f9fa;
+    --bg-light: #ffffff;
+    --bg-gray: #f7f9fc;
+    --card-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px;
+    
+    /* Espaçamentos */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 5rem;
+    
+    /* Bordas */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    
+    /* Tipografia base */
+    --font-base: 1rem;
+    --font-scale: 1;
+}
+
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: calc(var(--font-base) * var(--font-scale));
+    line-height: 1.5;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+/* ========== MODO ALTO CONTRASTE ========== */
+body.high-contrast {
+    --primary: #0000ee;
+    --primary-dark: #0000cc;
+    --secondary: #ff8c00;
+    --text-dark: #000000;
+    --bg-light: #ffffff;
+    --bg-gray: #f0f0f0;
+    --card-shadow: none;
+    background-color: #fff;
+    color: #000;
+}
+body.high-contrast .btn-primary,
+body.high-contrast button {
+    border: 2px solid black;
+}
+body.high-contrast a {
+    color: #0000ee;
+    text-decoration: underline;
+}
+
+/* ========== HEADER ========== */
+header {
+    background: var(--bg-light);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    background: rgba(255,255,255,0.9);
+}
+body.high-contrast header {
+    background: white;
+    border-bottom: 2px solid black;
+}
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) 0;
+}
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+.logo i {
+    color: var(--primary);
+}
+.accessibility-tools button {
+    background: var(--bg-gray);
+    border: none;
+    padding: 8px 12px;
+    margin-left: 8px;
+    border-radius: var(--radius-sm);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.accessibility-tools button:hover {
+    background: var(--primary-light);
+}
+
+/* ========== BOTÕES ========== */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ========== HERO ========== */
+.hero {
+    background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+    padding: var(--space-xxl) 0;
+    text-align: center;
+}
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-md);
+}
+.highlight {
+    color: var(--primary);
+}
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto var(--space-lg);
+}
+
+/* ========== BENEFITS - GRID (Mobile First) ========== */
+.benefits {
+    padding: var(--space-xxl) 0;
+    background: var(--bg-gray);
+}
+.benefits h2 {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+.benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;  /* Mobile: 1 coluna */
+    gap: var(--space-lg);
+}
+/* Tablets e desktop: ajuste aqui */
+@media (min-width: 768px) {
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .benefits-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.card {
+    background: var(--bg-light);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--card-shadow);
+    transition: 0.3s;
+    border-left: 5px solid var(--primary);
+}
+.card i {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: var(--space-sm);
+}
+.card h3 {
+    margin-bottom: var(--space-xs);
+}
+
+/* ========== CARROSSEL ========== */
+.carousel-section {
+    padding: var(--space-xxl) 0;
+}
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    margin: var(--space-lg) 0;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+.carousel-item {
+    flex: 0 0 100%;
+    background: var(--primary-light);
+    padding: var(--space-xl);
+    text-align: center;
+    border-radius: var(--radius-md);
+}
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+}
+.prev {
+    left: 10px;
+}
+.next {
+    right: 10px;
+}
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: var(--space-md);
+}
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ccc;
+    cursor: pointer;
+}
+.dot.active {
+    background: var(--primary);
+}
+
+/* ========== ACORDEÃO ========== */
+.faq {
+    background: var(--bg-gray);
+    padding: var(--space-xxl) 0;
+}
+.accordion-item {
+    background: var(--bg-light);
+    margin-bottom: var(--space-sm);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+.accordion-header {
+    background: white;
+    padding: var(--space-md);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #e0e0e0;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 var(--space-md);
+}
+.accordion-content p {
+    padding: var(--space-md) 0;
+}
+.accordion-item.active .accordion-content {
+    max-height: 300px;
+}
+
+/* ========== CTA FINAL ========== */
+.cta-final {
+    padding: var(--space-xxl) 0;
+    text-align: center;
+    background: var(--primary-light);
+}
+.cta-final h2 {
+    margin-bottom: var(--space-sm);
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background: var(--text-dark);
+    color: white;
+    text-align: center;
+    padding: var(--space-lg) 0;
+}
+
+/* Scroll Reveal inicial (animação) */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
